@@ -5,17 +5,6 @@ layout: default
 {% if page.lang and page.lang != 'en' %}
   {% assign lang_prefix = '/' | append: page.lang %}
 {% endif %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": {{ site.data.i18n[page.lang].nav.home | jsonify }}, "item": "{{ site.url }}{{ lang_prefix }}/"},
-    {"@type": "ListItem", "position": 2, "name": {{ site.data.i18n[page.lang].news.title | jsonify }}, "item": "{{ site.url }}{{ lang_prefix }}/news/"},
-    {"@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": "{{ site.url }}{{ page.url }}"}
-  ]
-}
-</script>
 <main class="page-content">
   <div class="container">
     <article class="content-area post-full">

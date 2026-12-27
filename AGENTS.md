@@ -28,6 +28,37 @@
 2. 若有页面文件在某语言中被修改但其他语言未修改 → 自动生成缺失的翻译
 3. 若差异仅为结构性的（frontmatter/lang 字段）且所有内容一致 → 可以跳过
 
+## AI 搜索与 Agent 机器层维护规则
+
+### 人读界面零改动
+
+- 机器层改动不得修改任何页面的可见文案、结构、导航、页脚、样式、图片、现有 URL 与 `#fa`…`#ta` 锚点，也不新增可见 FAQ 或面向访客的页面。
+- 页面正文、frontmatter、`docs/_data/i18n.yml`、`header.html`、`footer.html`、`hero.html`、`page.html`、`default.html`、CSS/JS/字体/图片、404 页面与 `robots.txt` 保持原样；机器层只动不可见元数据、JSON-LD、机器端点、数据文件和下载资源。
+- `robots.txt` 保持 `Allow: /` 全量放行；机器端点以英文为规范版本，frontmatter 标 `sitemap: false`，不进导航或 sitemap。
+
+### 事实源与同步
+
+- **`docs/_data/company.yml`**：价格、联系方式、覆盖国家（中国、越南、印度、孟加拉国、泰国、马来西亚、柬埔寨、斯里兰卡固定顺序）、8 项服务名称/锚点/阶段/预约窗口、时效、询盘字段与页面路径的唯一事实源；改事实时同步更新 `facts_updated`，并同步全部 7 种语言可见页面和机器输出。
+- **`docs/_data/answers.yml`**：买家问答，每条必须有 `source_url` 与 `source_anchor`，答案不得超出所引页面；不因机器层新增可见 FAQ，也不输出 `FAQPage`。
+- **`docs/_data/content_dates.yml`**：按 URL 记录最后实质内容修改日期（从 git 历史回填）；改页面正文时更新对应日期，不改页面 frontmatter，不添加可见日期。
+- **`docs/_includes/schema.html`**：由 `head.html` 在非 404 页面引入，每页输出单个 JSON-LD `@graph`（组织、WebSite、页面、面包屑、服务 ItemList、价格 OfferCatalog、文章 Article）；不要在 `head.html` 或 `post.html` 恢复分散的 JSON-LD。
+- **`docs/llms.txt` 与 `docs/data/`**：`llms.txt`、`company.json`、`answers.json`、`content-index.json`、`quote-request.txt`；`content-index.json` 自动遍历现有页面与文章，不得把 404 或机器端点收进去。
+- **订单流程页**：不再提供预订表格下载；7 种语言的 `order-procedure.md` 第一步均引导客户直接发送邮件至 `jeffrey@bstinspection.com`，说明产品及类别、订单数量、工厂所在地、目标验货日期和所需服务。不要恢复 `docs/BST booking form.doc` 或 `/BST booking form.doc` 链接。
+- 不写没有事实依据的字段：无已核实官方主页不写 `sameAs`，无确认具名作者不写 `Person`，不编造评分、评论、案例或可下载报告样本。
+
+### 提交前回归
+
+改动机器层、数据或模板后，先构建再运行校验脚本（Python 3.10+，需安装 PyYAML）：
+
+```bash
+bundle exec jekyll build --source docs --destination docs/_site
+python scripts/validate-ai-surface.py docs/_site
+```
+
+- 发布前或涉及 `head.html`、`post.html`、其他模板或静态资源时，用 `--baseline <改动前构建目录>` 对比可见 DOM/文本、静态资源哈希、HTML 页面集合与 sitemap URL 集合。
+- 本地验证过 HTTP 后，可加 `--http-base http://127.0.0.1:4000` 对代表性爬虫 UA（GPTBot、OAI-SearchBot、PerplexityBot、ClaudeBot、Google-Extended 等）检查核心页面与端点返回 200。
+- 校验失败先修复构建或数据，不要通过改页面正文、放宽断言或新增可见内容来绕开。
+
 ## 文风与 SKILL 使用规则
 
 ### humanizer-zh（去 AI 味）— 善用、多用
@@ -80,6 +111,8 @@
 - **引擎**：Jekyll 静态站点（GitHub Pages）
 - **语言**：en ✅ zh ✅ fr ✅ ru ✅ es ✅ pt-BR ✅ ar ✅
 - **持久化 i18n 数据**：`docs/_data/i18n.yml`
+- **机器事实源**：`docs/_data/company.yml`、`answers.yml`、`content_dates.yml`；结构化数据在 `docs/_includes/schema.html`，机器端点为 `docs/llms.txt` 与 `docs/data/*`
+- **机器层校验**：`python scripts/validate-ai-surface.py <构建目录>`（详见上文“AI 搜索与 Agent 机器层维护规则”）
 - **语言子目录**：`docs/zh/` `docs/fr/` `docs/ru/` `docs/es/` `docs/pt-BR/` `docs/ar/`
 - **链接的语言前缀**：在模板中使用 Liquid 变量 `{{ lang_prefix }}`
 - **当前页面的基础路径**：在模板中使用 `{{ base_path }}`（用于语言切换器链接）

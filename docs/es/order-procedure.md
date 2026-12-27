@@ -8,9 +8,9 @@ lang: es
 
 Respondemos en un plazo de 24 horas para definir el alcance del trabajo y procuramos confirmar el pedido en un plazo de tres días. Las fechas de inspección se reservan normalmente con al menos tres días hábiles de antelación; las solicitudes urgentes se atienden según disponibilidad.
 
-## 1. Envíe el formulario de reserva
+## 1. Envíe su consulta por correo electrónico
 
-Descargue el [formulario de reserva](/BST%20booking%20form.doc), rellénelo y envíelo por correo electrónico a [jeffrey@bstinspection.com](mailto:jeffrey@bstinspection.com).
+Escríbanos a [jeffrey@bstinspection.com](mailto:jeffrey@bstinspection.com) indicando el producto y su categoría, la cantidad del pedido, la ubicación de la fábrica, la fecha de inspección deseada y el servicio que necesita.
 
 ## 2. Envíe la documentación de inspección
 

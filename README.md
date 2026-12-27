@@ -90,10 +90,12 @@
 
 ```text
 bstinspection.github.io/
-├── AGENTS.md                  # 项目规则：多语言同步、文风、Git 代理、域名管理
+├── AGENTS.md                  # 项目规则：多语言同步、文风、机器层、Git 代理、域名管理
 ├── Gemfile                    # Ruby 依赖（github-pages gem）
 ├── SEO-AUDIT.md               # SEO 审计报告与修改意见
 ├── README.md                  # 本文件（已被 Jekyll exclude，不进入构建）
+├── scripts/
+│   └── validate-ai-surface.py # 构建后校验：人读界面不变性、JSON-LD、机器端点与事实一致性
 └── docs/                      # Jekyll 站点源码
     ├── _config.yml            # 站点配置（标题、URL、语言列表、permalink 等）
     ├── CNAME                  # 自定义域名 bstinspection.com
@@ -113,13 +115,19 @@ bstinspection.github.io/
     ├── privacy.md             # 隐私政策
     ├── terms.md               # 服务条款
     ├── _data/
-    │   └── i18n.yml           # 7 语言共用的单一 i18n 数据文件
+    │   ├── i18n.yml           # 7 语言共用的单一 i18n 数据文件
+    │   ├── company.yml        # 机器事实源：品牌、联系、覆盖国家、价格、服务、时效、询盘字段
+    │   ├── answers.yml        # 英文买家问答（每条带来源页面与锚点）
+    │   └── content_dates.yml  # 按页面 URL 记录最后一次实质内容修改日期
     ├── _includes/             # 公共片段
-    │   ├── head.html          # <head>：title、meta、字体
+    │   ├── head.html          # <head>：title、meta、字体、canonical/hreflang、机器端点 link
+    │   ├── schema.html        # 全站单一 JSON-LD @graph（组织、站点、页面、面包屑、服务、报价、文章）
     │   ├── header.html        # 站头：导航、服务下拉、语言切换器
     │   ├── footer.html        # 页脚：联系方式、链接、版权
     │   ├── hero.html          # 首页 Hero 区
     │   └── icon.html          # 内联 SVG 图标
+    ├── llms.txt               # /llms.txt：面向 AI 的站点导航与关键事实摘要
+    ├── data/                  # 机器端点：company.json、answers.json、content-index.json、quote-request.txt
     ├── _layouts/              # 页面骨架
     │   ├── default.html       # 基础布局（<html>、阿语 RTL 判断）
     │   ├── home.html          # 首页布局
@@ -410,7 +418,7 @@ git config --local --unset https.proxy
 | title 与 H1 关键词化 | title 模板为 `{{ page.title }} \| BST Inspection`；各页 title 按「业务词 + 范围 + 品牌」结构改写，与审计第七章矩阵一致；七语言首页 H1（`i18n.yml` 的 `hero.title`）均为业务词，如 "Third-Party Quality Inspection in China"、"中国第三方验货与质量保证" |
 | 404 页修复 | 各语言使用固定 title（如 "Page Not Found"、"页面未找到"）；`head.html` 对 404 输出 `noindex`；"返回首页"链到对应语言首页 |
 | 社交卡片 | `head.html` 输出 og:type / title / description / url / image / locale（含其余六语言 alternate）与 twitter:card 等，分享图暂用 `background.jpg` |
-| 结构化数据 | `head.html` 输出 ProfessionalService（含 `@id`、`areaServed`、`knowsLanguage`）；`page` 布局输出 BreadcrumbList；服务页另输出八项服务的 ItemList，各 Service 经 `provider` 关联 Organization |
+| 结构化数据 | `_includes/schema.html` 在非 404 页面输出单个 `@graph`：ProfessionalService（固定根域 url、`knowsLanguage` 含 `pt-BR`）、WebSite、页面节点、BreadcrumbList、服务 ItemList、价格 OfferCatalog 与文章 Article；不再使用分散的旧 JSON-LD |
 | 内链与面包屑 | 页脚八个服务锚点全量露出；服务页有锚点目录；内页有可见面包屑；新闻列表带文章摘要 |
 | 服务页正文补强 | 八项服务各补一段定义式说明和 When to book 小标题，7 语言同步，锚点未动 |
 
@@ -425,6 +433,42 @@ git config --local --unset https.proxy
 
 以上待办均记录在 SEO-AUDIT.md 的对应编号下，动工前先读全文，按优先级推进。
 
+### 9.3 AI 搜索与 Agent 机器层
+
+站点在人读界面之外补了一层面向 AI 搜索与 Agent 的机器数据。机器层本身不改页面正文、导航、版式、CSS/JS、图片、现有 URL 与 `#fa`…`#ta` 锚点，也没有新增可见页面。
+
+订单流程页不再提供预订表格下载：7 种语言的第一步均引导客户直接发送邮件至 jeffrey@bstinspection.com，并说明产品及类别、订单数量、工厂所在地、目标验货日期和所需服务；`/BST booking form.doc` 已移除。
+
+| 入口 | 作用 |
+|---|---|
+| `/llms.txt` | 站点定位、关键事实、8 个服务锚点、核心页面、7 个语言入口与机器端点导航 |
+| `/data/company.json` | 组织与联系方式、覆盖国家、两项报价、服务选择器、8 项服务、时效、询盘字段 |
+| `/data/answers.json` | 12 条英文买家问答，每条带来源 URL 与锚点 |
+| `/data/content-index.json` | 140 个现有页面与文章的标题、描述、语言、类型与更新日期 |
+| `/data/quote-request.txt` | 纯文本询盘模板，列出邮件主题建议、需填字段、文件清单与对应页面 |
+
+维护规则：
+
+- 价格、联系方式、覆盖国家、服务名称与锚点、时效、询盘字段统一维护在 `docs/_data/company.yml`，`facts_updated` 随事实修改更新；可见页面与机器数据必须同步，校验脚本会核对 7 种语言页面与机器端点。
+- `docs/_data/answers.yml` 的每条回答都必须能在 `source_url`（加 `source_anchor`）指向的现有页面找到依据，不添加页面没有的承诺。
+- `docs/_data/content_dates.yml` 按 URL 记录最后一次实质内容修改日期，用 git 历史回填；不要为了机器日期去改页面 frontmatter 或添加可见日期。
+- `docs/_includes/schema.html` 由 `head.html` 在非 404 页面引入，每页只输出一个 JSON-LD `@graph`；不要恢复旧的分散 JSON-LD。没有可见 FAQ 时不输出 `FAQPage`，没有已核实来源时不写 `sameAs` 或具名作者，不编造评分、案例或报告样本。
+- 机器端点以英文为规范版本，frontmatter 标 `sitemap: false`，不加入导航或 sitemap；`robots.txt` 保持 `Allow: /` 全量放行。
+- 订单流程页以邮件咨询为入口，不再提供预订表格下载；不要恢复 `docs/BST booking form.doc` 或相关下载链接。调整询盘说明时 7 种语言同步。
+
+构建后用校验脚本核对人读界面不变性、JSON-LD、机器端点、事实一致性、内部链接和 `robots.txt`（需要 Python 3.10+ 与 PyYAML）：
+
+```bash
+bundle exec jekyll build --source docs --destination docs/_site
+python scripts/validate-ai-surface.py docs/_site
+
+# 可选：与改动前的构建逐页比较可见 DOM/文本与静态资源哈希
+python scripts/validate-ai-surface.py docs/_site --baseline /path/to/old-site
+
+# 可选：本地起服务后，用代表性爬虫 UA 验证核心页面和端点返回 200
+python scripts/validate-ai-surface.py docs/_site --http-base http://127.0.0.1:4000
+```
+
 ---
 
 ## 十、日常维护清单
@@ -438,6 +482,9 @@ git config --local --unset https.proxy
 - [ ] 新文章命名符合 `YYYY-MM-DD-slug-<lang>.md`，`lang` 字段正确；
 - [ ] 站内链接用 `{{ lang_prefix }}`，服务锚点全站一致（8 个）；
 - [ ] 改了静态资源，`cache_buster` 已 +1；
+- [ ] 改了价格、联系方式、覆盖国家、服务或时效时，同步 `docs/_data/company.yml`、`answers.yml`（如有涉及）与 `facts_updated`；
+- [ ] 改了现有页面正文时，更新 `docs/_data/content_dates.yml` 中对应 URL 的日期；
+- [ ] 构建后用 `python scripts/validate-ai-surface.py docs/_site` 校验机器层；涉及模板或样式时加 `--baseline` 对比改动前构建；
 - [ ] 本地 `bundle exec jekyll serve` 下逐个语言抽查渲染；
 - [ ] 提交前跑过 7 语言 diff 比对；
 - [ ] 推送遵守 Git 代理规则，不残留代理配置。

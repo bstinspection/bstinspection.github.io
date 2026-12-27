@@ -1,0 +1,35 @@
+---
+layout: null
+permalink: /data/quote-request.txt
+sitemap: false
+---
+{%- assign c = site.data.company -%}
+BST INSPECTION - INSPECTION INQUIRY EMAIL TEMPLATE
+Facts last verified: {{ c.facts_updated }}
+
+Email your inquiry to: {{ c.quote_request.email }}
+Suggested subject: {{ c.quote_request.subject_hint }}
+
+INFORMATION TO PROVIDE
+{%- for field in c.quote_request.fields %}
+{{ forloop.index }}. {{ field }}
+{%- endfor %}
+
+DOCUMENTS TO INCLUDE
+{%- for doc in c.quote_request.documents %}
+- {{ doc }}
+{%- endfor %}
+
+CONTACT
+{{ c.brand.contact_person }}
+Email: {{ c.brand.email }}
+Phone: {{ c.brand.phone_display }}
+WeChat: {{ c.brand.wechat }}
+
+Reference pages
+- Order procedure: {{ c.brand.url }}{{ c.pages.order_procedure }}
+- Pricing: {{ c.brand.url }}{{ c.pages.pricing }}
+- Services: {{ c.brand.url }}{{ c.pages.services }}
+- Contact: {{ c.brand.url }}{{ c.pages.contact }}
+
+This template does not create a booking automatically. Send completed details by email. {{ c.timeline.response }}

@@ -8,9 +8,9 @@ lang: pt-BR
 
 Respondemos em até 24 horas para iniciar o levantamento do escopo e buscamos confirmar o pedido em até três dias. As datas de inspeção são normalmente reservadas com pelo menos três dias úteis de antecedência; pedidos urgentes dependem da agenda.
 
-## 1. Envie o formulário de reserva
+## 1. Envie sua consulta por e-mail
 
-Baixe o [Formulário de Reserva](/BST%20booking%20form.doc), preencha e envie por e-mail para [jeffrey@bstinspection.com](mailto:jeffrey@bstinspection.com).
+Escreva para [jeffrey@bstinspection.com](mailto:jeffrey@bstinspection.com) informando o produto e a categoria, a quantidade do pedido, a localização da fábrica, a data de inspeção desejada e o serviço necessário.
 
 ## 2. Envie os documentos da inspeção
 

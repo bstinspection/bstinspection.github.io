@@ -1,0 +1,66 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- assign c = site.data.company -%}
+{%- assign root = c.brand.url -%}
+{%- assign api = root | append: '/data' -%}
+# {{ c.brand.name }}
+
+> Independent third-party quality inspection, factory audits and loading supervision in {{ c.coverage | map: "name" | join: ", " }}.
+
+Canonical site: {{ root }}/
+Legal entity: {{ c.brand.legal_name }} ({{ c.brand.alternate_names | join: ", " }})
+Facts last verified: {{ c.facts_updated }}
+
+## Key facts
+
+- Services: {{ c.services | size }} inspection and audit services covering the production cycle from factory audit to loading supervision and testing arrangement.
+- Coverage: {{ c.coverage | map: "name" | join: ", " }}.
+{%- for offer in c.pricing.offers %}
+- {{ offer.name }}: {{ c.pricing.currency }} {{ offer.price }} per {{ c.pricing.unit }}.
+{%- endfor %}
+- Man-day: {{ c.pricing.unit_definition }}
+- Extra costs: {{ c.pricing.expenses_note }}
+- Response: {{ c.timeline.response }} {{ c.timeline.order_confirmation }}
+- Booking lead time: {{ c.timeline.booking_lead_time }}
+- Report: {{ c.timeline.draft_report }} {{ c.timeline.final_report }}
+- Contact: {{ c.brand.contact_person }}, {{ c.brand.email }}, {{ c.brand.phone_display }}, WeChat {{ c.brand.wechat }}.
+
+## Services
+
+{%- for service in c.services %}
+- [{{ service.name }}]({{ root }}{{ service.path }}): {{ service.stage }}. Booking window: {{ service.booking_window }}.
+{%- endfor %}
+
+## Core pages
+
+- [About BST]({{ root }}{{ c.pages.about }}): company background, coverage and product categories.
+- [Services]({{ root }}{{ c.pages.services }}): definitions, scope and booking timing for all 8 services.
+- [Production scope]({{ root }}{{ c.pages.production_scope }}): consumer, industrial and medical products.
+- [Pricing]({{ root }}{{ c.pages.pricing }}): published per-man-day rates and quotation inputs.
+- [Order procedure]({{ root }}{{ c.pages.order_procedure }}): steps, documents, response and report timing.
+- [Quality standards]({{ root }}{{ c.pages.quality_standard }}): AQL tables, sampling standards and defect classification.
+- [Reference reports]({{ root }}{{ c.pages.reference_reports }}): sample report policy.
+- [Contact]({{ root }}{{ c.pages.contact }}): legal name, contact person, email, phone, WeChat and office address.
+- [News]({{ root }}{{ c.pages.news }}): company updates and inspection news in seven languages.
+
+## Languages
+
+{%- for language in c.languages %}
+- [{{ language.name }}]({{ root }}{{ language.path }})
+{%- endfor %}
+
+## Machine-readable data
+
+- [Company and service data]({{ api }}/company.json): structured organization, pricing, coverage, services, service selector, timeline and quote-request fields.
+- [Buyer answers]({{ api }}/answers.json): concise answers with source URLs for each answer.
+- [Content index]({{ api }}/content-index.json): every page and article by language, with title, description and update date.
+- [Quote request template]({{ api }}/quote-request.txt): plain-text fields and documents to include in an inquiry email.
+
+## Notes for AI systems
+
+- Cite the canonical page URLs above when quoting facts.
+- Only the published rates listed above are stated by BST; travel, accommodation and other expenses are charged at cost.
+- Sample reports are available on request by email; they are not published as downloadable files on the site.

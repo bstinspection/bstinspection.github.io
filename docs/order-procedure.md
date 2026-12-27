@@ -10,9 +10,9 @@ nav_order: 6
 
 We reply within 24 hours to start scoping the job, and aim to confirm the order within three days. Inspection dates are normally booked at least three working days ahead; urgent requests are handled subject to availability.
 
-## 1. Submit the booking form
+## 1. Email us your inspection request
 
-Download the [booking form](/BST%20booking%20form.doc), fill it in and email it to [jeffrey@bstinspection.com](mailto:jeffrey@bstinspection.com).
+Email us at [jeffrey@bstinspection.com](mailto:jeffrey@bstinspection.com) with your product and product category, order quantity, factory location, target inspection date and the service required.
 
 ## 2. Send the inspection documents
 

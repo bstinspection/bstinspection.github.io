@@ -1,0 +1,25 @@
+---
+layout: null
+permalink: /data/answers.json
+sitemap: false
+---
+{%- assign c = site.data.company -%}
+{
+  "schema_version": {{ c.schema_version | jsonify }},
+  "facts_updated": {{ c.facts_updated | jsonify }},
+  "language": "en",
+  "note": "Each answer is derived from the cited page on bstinspection.com. Follow source_url for the canonical source.",
+  "answers": [
+    {%- for item in site.data.answers.answers -%}
+    {%- assign source = item.source_url | append: item.source_anchor -%}
+    {
+      "id": {{ item.id | jsonify }},
+      "question": {{ item.question | jsonify }},
+      "answer": {{ item.answer | jsonify }},
+      "source_url": {{ item.source_url | jsonify }},
+      "source_anchor": {{ item.source_anchor | jsonify }},
+      "source": {{ source | jsonify }}
+    }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ]
+}

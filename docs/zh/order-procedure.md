@@ -8,9 +8,9 @@ lang: zh
 
 收到委托后，我们会在 24 小时内初步答复并展开磋商，争取 3 天内基本确定订单。检验日期一般需提前 3 个工作日预约，紧急订单视排期安排。
 
-## 第一步：提交验货申请表
+## 第一步：邮件咨询并提交验货申请
 
-请下载[预订表格](/BST%20booking%20form.doc)，填写相关信息后发送邮件至 [jeffrey@bstinspection.com](mailto:jeffrey@bstinspection.com)。
+请发送邮件至 [jeffrey@bstinspection.com](mailto:jeffrey@bstinspection.com)，说明产品及类别、订单数量、工厂所在地、目标验货日期和所需服务。
 
 ## 第二步：提供验货资料
 

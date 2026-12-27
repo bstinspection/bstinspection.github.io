@@ -1,0 +1,227 @@
+{%- assign c = site.data.company -%}
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign lang_prefix = '' -%}
+{%- if lang != 'en' -%}
+  {%- assign lang_prefix = '/' | append: lang -%}
+{%- endif -%}
+{%- assign home_url = c.brand.url | append: '/' -%}
+{%- assign lang_home_url = c.brand.url | append: lang_prefix | append: '/' -%}
+{%- assign page_url = c.brand.url | append: page.url -%}
+{%- assign org_id = home_url | append: '#organization' -%}
+{%- assign website_id = home_url | append: '#website' -%}
+{%- assign webpage_id = page_url | append: '#webpage' -%}
+{%- assign page_name = page.title | default: 'BST Inspection' -%}
+{%- assign page_desc = page.description | default: c.brand.description -%}
+{%- assign updated = site.data.content_dates.by_url[page.url] -%}
+{%- assign is_home = false -%}
+{%- if page.layout == 'home' -%}{%- assign is_home = true -%}{%- endif -%}
+{%- assign is_post = false -%}
+{%- if page.layout == 'post' -%}{%- assign is_post = true -%}{%- endif -%}
+{%- assign is_services = false -%}
+{%- if page.url contains '/services/' -%}{%- assign is_services = true -%}{%- endif -%}
+{%- assign is_pricing = false -%}
+{%- if page.url contains '/pricing/' -%}{%- assign is_pricing = true -%}{%- endif -%}
+{%- assign is_contact = false -%}
+{%- if page.url contains '/contact/' -%}{%- assign is_contact = true -%}{%- endif -%}
+{%- assign page_type = 'WebPage' -%}
+{%- if is_services -%}{%- assign page_type = 'CollectionPage' -%}{%- endif -%}
+{%- if is_contact -%}{%- assign page_type = 'ContactPage' -%}{%- endif -%}
+{%- assign service_list_id = page_url | append: '#services' -%}
+{%- assign offers_id = page_url | append: '#offers' -%}
+{%- assign article_id = page_url | append: '#article' -%}
+{%- assign breadcrumb_id = page_url | append: '#breadcrumb' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": {{ org_id | jsonify }},
+      "name": {{ c.brand.name | jsonify }},
+      "legalName": {{ c.brand.legal_name | jsonify }},
+      "alternateName": {{ c.brand.alternate_names | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "logo": {{ c.brand.logo | jsonify }},
+      "description": {{ c.brand.description | jsonify }},
+      "email": {{ c.brand.email | jsonify }},
+      "telephone": {{ c.brand.phone_e164 | jsonify }},
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": {{ c.brand.email | jsonify }},
+        "telephone": {{ c.brand.phone_e164 | jsonify }},
+        "availableLanguage": [
+          {%- for language in c.languages -%}
+          {{ language.code | jsonify }}{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ c.brand.address.street | jsonify }},
+        "addressLocality": {{ c.brand.address.locality | jsonify }},
+        "addressRegion": {{ c.brand.address.region | jsonify }},
+        "addressCountry": {{ c.brand.address.country | jsonify }}
+      },
+      "areaServed": [
+        {%- for country in c.coverage -%}
+        {
+          "@type": "Country",
+          "name": {{ country.name | jsonify }},
+          "identifier": {{ country.code | jsonify }}
+        }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ],
+      "knowsAbout": [
+        {%- for service in c.services -%}
+        {{ service.service_type | jsonify }}{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%},
+        "AQL sampling",
+        "MIL-STD-105E",
+        "ANSI/ASQC Z1.4",
+        "ISO 2859",
+        "Consumer product inspection",
+        "Industrial product inspection",
+        "Medical product inspection"
+      ],
+      "knowsLanguage": [
+        {%- for language in c.languages -%}
+        {{ language.code | jsonify }}{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "name": {{ c.brand.name | jsonify }},
+      "publisher": { "@id": {{ org_id | jsonify }} },
+      "inLanguage": [
+        {%- for language in c.languages -%}
+        {{ language.code | jsonify }}{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    },
+    {
+      "@type": {{ page_type | jsonify }},
+      "@id": {{ webpage_id | jsonify }},
+      "url": {{ page_url | jsonify }},
+      "name": {{ page_name | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "inLanguage": {{ lang | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      {%- if is_services %}
+      "about": { "@id": {{ service_list_id | jsonify }} },
+      "mainEntity": { "@id": {{ service_list_id | jsonify }} },
+      {%- elsif is_pricing %}
+      "mainEntity": { "@id": {{ offers_id | jsonify }} },
+      {%- elsif is_contact %}
+      "mainEntity": { "@id": {{ org_id | jsonify }} },
+      {%- elsif is_post %}
+      "mainEntity": { "@id": {{ article_id | jsonify }} },
+      {%- else %}
+      "about": { "@id": {{ org_id | jsonify }} },
+      {%- endif %}
+      "publisher": { "@id": {{ org_id | jsonify }} }{% if updated %},
+      "dateModified": {{ updated | jsonify }}{% elsif is_post %},
+      "dateModified": {{ page.date | date_to_xmlschema | jsonify }}{% endif %}{% unless is_home %},
+      "breadcrumb": { "@id": {{ breadcrumb_id | jsonify }} }{% endunless %}
+    }{% unless is_home %},
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ breadcrumb_id | jsonify }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": {{ site.data.i18n[lang].nav.home | jsonify }},
+          "item": {{ lang_home_url | jsonify }}
+        }{% if is_post %},
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ site.data.i18n[lang].news.title | jsonify }},
+          "item": {{ lang_home_url | append: 'news/' | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ page.heading | default: page.title | jsonify }},
+          "item": {{ page_url | jsonify }}
+        }{% else %},
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.heading | default: page.title | jsonify }},
+          "item": {{ page_url | jsonify }}
+        }{% endif %}
+      ]
+    }{% endunless %}{% if is_services %},
+    {
+      "@type": "ItemList",
+      "@id": {{ service_list_id | jsonify }},
+      "name": {{ site.data.i18n[lang].nav.services | jsonify }},
+      "numberOfItems": {{ c.services | size }},
+      "itemListElement": [
+        {%- for service in c.services -%}
+        {%- assign service_name = site.data.i18n[lang].services[service.key] -%}
+        {%- assign desc_key = service.key | append: '_desc' -%}
+        {%- assign service_desc = site.data.i18n[lang].service_cards[desc_key] -%}
+        {%- assign service_url = c.brand.url | append: lang_prefix | append: service.path -%}
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.index }},
+          "item": {
+            "@type": "Service",
+            "@id": {{ service_url | jsonify }},
+            "name": {{ service_name | jsonify }},
+            "serviceType": {{ service.service_type | jsonify }},
+            "description": {{ service_desc | jsonify }},
+            "url": {{ service_url | jsonify }},
+            "provider": { "@id": {{ org_id | jsonify }} }
+          }
+        }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }{% endif %}{% if is_pricing %},
+    {
+      "@type": "OfferCatalog",
+      "@id": {{ offers_id | jsonify }},
+      "name": {{ page.heading | default: page.title | jsonify }},
+      "itemListElement": [
+        {%- for offer in c.pricing.offers -%}
+        {%- assign offer_name = offer.localized_names[lang] | default: offer.name -%}
+        {
+          "@type": "Offer",
+          "@id": {{ page_url | append: '#offer-' | append: offer.id | jsonify }},
+          "name": {{ offer_name | jsonify }},
+          "price": {{ offer.price }},
+          "priceCurrency": {{ c.pricing.currency | jsonify }},
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": {{ offer.price }},
+            "priceCurrency": {{ c.pricing.currency | jsonify }},
+            "unitText": {{ c.pricing.unit | jsonify }}
+          },
+          "url": {{ page_url | jsonify }},
+          "seller": { "@id": {{ org_id | jsonify }} }
+        }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }{% endif %}{% if is_post %},
+    {
+      "@type": "Article",
+      "@id": {{ article_id | jsonify }},
+      "headline": {{ page.heading | default: page.title | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ updated | default: page.date | date_to_xmlschema | jsonify }},
+      "inLanguage": {{ lang | jsonify }},
+      "author": { "@id": {{ org_id | jsonify }} },
+      "publisher": { "@id": {{ org_id | jsonify }} },
+      "mainEntityOfPage": { "@id": {{ webpage_id | jsonify }} },
+      "isPartOf": { "@id": {{ website_id | jsonify }} }
+    }{% endif %}
+  ]
+}
+</script>

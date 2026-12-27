@@ -1,0 +1,135 @@
+---
+layout: null
+permalink: /data/company.json
+sitemap: false
+---
+{%- assign c = site.data.company -%}
+{%- assign root = c.brand.url -%}
+{%- assign org_id = root | append: '/#organization' -%}
+{
+  "schema_version": {{ c.schema_version | jsonify }},
+  "facts_updated": {{ c.facts_updated | jsonify }},
+  "organization": {
+    "@id": {{ org_id | jsonify }},
+    "name": {{ c.brand.name | jsonify }},
+    "legal_name": {{ c.brand.legal_name | jsonify }},
+    "alternate_names": {{ c.brand.alternate_names | jsonify }},
+    "url": {{ root | append: '/' | jsonify }},
+    "logo": {{ c.brand.logo | jsonify }},
+    "description": {{ c.brand.description | jsonify }},
+    "contact": {
+      "person": {{ c.brand.contact_person | jsonify }},
+      "email": {{ c.brand.email | jsonify }},
+      "phone": {{ c.brand.phone_display | jsonify }},
+      "phone_e164": {{ c.brand.phone_e164 | jsonify }},
+      "wechat": {{ c.brand.wechat | jsonify }},
+      "address": {
+        "street": {{ c.brand.address.street | jsonify }},
+        "locality": {{ c.brand.address.locality | jsonify }},
+        "region": {{ c.brand.address.region | jsonify }},
+        "country": {{ c.brand.address.country | jsonify }},
+        "full": {{ c.brand.address.full | jsonify }}
+      }
+    }
+  },
+  "coverage": [
+    {%- for country in c.coverage -%}
+    {
+      "code": {{ country.code | jsonify }},
+      "name": {{ country.name | jsonify }}
+    }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "languages": [
+    {%- for language in c.languages -%}
+    {
+      "code": {{ language.code | jsonify }},
+      "name": {{ language.name | jsonify }},
+      "url": {{ root | append: language.path | jsonify }}
+    }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "pricing": {
+    "currency": {{ c.pricing.currency | jsonify }},
+    "unit": {{ c.pricing.unit | jsonify }},
+    "unit_definition": {{ c.pricing.unit_definition | jsonify }},
+    "expenses_note": {{ c.pricing.expenses_note | jsonify }},
+    "source": {{ root | append: c.pages.pricing | jsonify }},
+    "offers": [
+      {%- for offer in c.pricing.offers -%}
+      {
+        "id": {{ offer.id | jsonify }},
+        "name": {{ offer.name | jsonify }},
+        "price": {{ offer.price }},
+        "currency": {{ c.pricing.currency | jsonify }},
+        "unit": {{ c.pricing.unit | jsonify }},
+        "url": {{ root | append: c.pages.pricing | jsonify }}
+      }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  },
+  "services": [
+    {%- for service in c.services -%}
+    {
+      "id": {{ service.key | jsonify }},
+      "anchor": {{ service.anchor | jsonify }},
+      "name": {{ service.name | jsonify }},
+      "service_type": {{ service.service_type | jsonify }},
+      "stage": {{ service.stage | jsonify }},
+      "booking_window": {{ service.booking_window | jsonify }},
+      "url": {{ root | append: service.path | jsonify }}
+    }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "service_selector": [
+    {%- for service in c.services -%}
+    {
+      "stage": {{ service.stage | jsonify }},
+      "service_id": {{ service.key | jsonify }},
+      "service": {{ service.name | jsonify }},
+      "booking_window": {{ service.booking_window | jsonify }},
+      "anchor": {{ service.anchor | jsonify }},
+      "url": {{ root | append: service.path | jsonify }}
+    }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  "timeline": {
+    "response": {{ c.timeline.response | jsonify }},
+    "order_confirmation": {{ c.timeline.order_confirmation | jsonify }},
+    "booking_lead_time": {{ c.timeline.booking_lead_time | jsonify }},
+    "draft_report": {{ c.timeline.draft_report | jsonify }},
+    "final_report": {{ c.timeline.final_report | jsonify }},
+    "source": {{ root | append: c.pages.order_procedure | jsonify }}
+  },
+  "report_policy": {
+    "availability": {{ c.report_policy.availability | jsonify }},
+    "how_to_request": {{ c.report_policy.how_to_request | jsonify }},
+    "source": {{ root | append: c.pages.reference_reports | jsonify }}
+  },
+  "quote_request": {
+    "email": {{ c.quote_request.email | jsonify }},
+    "subject_hint": {{ c.quote_request.subject_hint | jsonify }},
+    "fields": {{ c.quote_request.fields | jsonify }},
+    "documents": {{ c.quote_request.documents | jsonify }},
+    "order_page": {{ root | append: c.pages.order_procedure | jsonify }},
+    "template_url": {{ root | append: '/data/quote-request.txt' | jsonify }}
+  },
+  "pages": {
+    "home": {{ root | append: c.pages.home | jsonify }},
+    "about": {{ root | append: c.pages.about | jsonify }},
+    "services": {{ root | append: c.pages.services | jsonify }},
+    "production_scope": {{ root | append: c.pages.production_scope | jsonify }},
+    "pricing": {{ root | append: c.pages.pricing | jsonify }},
+    "order_procedure": {{ root | append: c.pages.order_procedure | jsonify }},
+    "quality_standard": {{ root | append: c.pages.quality_standard | jsonify }},
+    "reference_reports": {{ root | append: c.pages.reference_reports | jsonify }},
+    "contact": {{ root | append: c.pages.contact | jsonify }},
+    "news": {{ root | append: c.pages.news | jsonify }}
+  },
+  "links": {
+    "llms_txt": {{ root | append: '/llms.txt' | jsonify }},
+    "answers": {{ root | append: '/data/answers.json' | jsonify }},
+    "content_index": {{ root | append: '/data/content-index.json' | jsonify }},
+    "quote_request_template": {{ root | append: '/data/quote-request.txt' | jsonify }}
+  }
+}

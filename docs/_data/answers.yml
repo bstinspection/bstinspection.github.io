@@ -1,0 +1,74 @@
+# Machine-readable buyer answers.
+# Every answer must be supported by the cited page; do not add claims that are not visible there.
+answers:
+  - id: "company-and-coverage"
+    question: "What does BST do, and where does it operate?"
+    answer: "BST Inspection is a quality assurance company based in Guangzhou, China. It provides quality assurance services from factory audit to loading supervision on site and works across eight Asian countries: China, Vietnam, India, Bangladesh, Thailand, Malaysia, Cambodia and Sri Lanka."
+    source_url: "https://bstinspection.com/about/"
+    source_anchor: ""
+
+  - id: "pricing"
+    question: "How much do BST inspections and factory audits cost?"
+    answer: "BST publishes two rates: inspection services at USD 198 per man-day and factory audit services at USD 258 per man-day. Travel, accommodation and other expenses are charged at cost. The number of man-days depends on product complexity, shipment quantity, inspection location and specification requirements."
+    source_url: "https://bstinspection.com/pricing/"
+    source_anchor: ""
+
+  - id: "man-day-definition"
+    question: "What is a man-day?"
+    answer: "A man-day is one inspector working, or traveling, for one normal working day of 8 hours."
+    source_url: "https://bstinspection.com/pricing/"
+    source_anchor: ""
+
+  - id: "service-selection"
+    question: "Which BST service should I use at each stage of production?"
+    answer: "Use a Factory Audit before committing to an order and a Social Compliance Audit before the first order or peak season. An Initial Production Check covers the first days of production; an In-Process Quality Check is booked at 10-20% of production; a During Production Check at 20-30%. A Final Random Inspection takes place when goods are finished and packed, Loading Supervision on the loading day, and Testing Arrangement alongside the pre-shipment inspection."
+    source_url: "https://bstinspection.com/services/"
+    source_anchor: ""
+
+  - id: "final-inspection-timing"
+    question: "When should a final random inspection be booked?"
+    answer: "Book a Final Random Inspection when the goods are 100% produced and at least 80% packed, marked and ready for shipment, and at least 3 days before loading. Samples are checked for quantity, workmanship, function, safety, size and packaging against your specifications."
+    source_url: "https://bstinspection.com/services/"
+    source_anchor: "#fri"
+
+  - id: "response-and-report-timing"
+    question: "How quickly does BST respond, and when is the inspection report delivered?"
+    answer: "BST replies within 24 hours to start scoping the job and aims to confirm the order within three days. Inspection dates are normally booked at least three working days ahead; urgent requests depend on availability. A draft report is issued at the end of the inspection, and the final report on the next working day."
+    source_url: "https://bstinspection.com/order-procedure/"
+    source_anchor: ""
+
+  - id: "booking-information"
+    question: "What information and documents are needed to request an inspection?"
+    answer: "Send the product and product category, order quantity, factory location, target inspection date and the service required to jeffrey@bstinspection.com. The document checklist includes a purchase order copy, full packing approval sample, customer requirements or specifications (if any), proforma invoice (if any), packing list (if any), supplier contact details, and factory contact details and map."
+    source_url: "https://bstinspection.com/order-procedure/"
+    source_anchor: ""
+
+  - id: "sampling-standards"
+    question: "Which sampling standards does BST use?"
+    answer: "BST uses AQL and MIL-STD-105E sampling tables. A Final Random Inspection draws samples to ANSI/ASQC Z1.4, MIL-STD-105E, ISO 2859 or an equivalent standard (BS 6001, DIN 40080, NF X06-022)."
+    source_url: "https://bstinspection.com/quality-standard/"
+    source_anchor: ""
+
+  - id: "defect-classification"
+    question: "What are critical, major and minor defects?"
+    answer: "Critical defects could create hazardous or unsafe conditions for people using or maintaining the product, or breach legal requirements. Major defects may shorten the product's life, limit its use, or leave a visible flaw that lowers its value. Minor defects usually do not affect normal use but slightly reduce product quality."
+    source_url: "https://bstinspection.com/quality-standard/"
+    source_anchor: ""
+
+  - id: "sample-report-policy"
+    question: "Are sample inspection reports available?"
+    answer: "Reference reports are available on request as PDF files. Email jeffrey@bstinspection.com and BST will send a sample for your product category."
+    source_url: "https://bstinspection.com/reference-reports/"
+    source_anchor: ""
+
+  - id: "industrial-and-medical-products"
+    question: "Does BST inspect industrial and medical products?"
+    answer: "Yes. Medical products include swabs, bandages, medical tape, eye pads, blood pressure monitors, finger pulse oximeters, thermometers, face masks and other personal protective supplies. Industrial inspection covers wire and cable, steel pipe and tower, structural materials, pumps, boilers, valves and oil pipes, as well as steel structures, cranes, ships and oil and gas equipment against international standards. Industrial products are BST's five-year focus."
+    source_url: "https://bstinspection.com/production-scope/"
+    source_anchor: ""
+
+  - id: "company-and-contact"
+    question: "What is BST's legal name and how do I contact the company?"
+    answer: "The legal name is Guangzhou BST Technology Services Co., Ltd. The contact person is Jeffrey Zeng. Email jeffrey@bstinspection.com, call 0086-13798166270, or use WeChat JeffreyZengBST. The office is at Room 2803, Building 3, No. 21 Huancun Avenue, Maogang Road, Huangpu District, Guangzhou, Guangdong, China."
+    source_url: "https://bstinspection.com/contact/"
+    source_anchor: ""

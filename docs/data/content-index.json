@@ -1,0 +1,51 @@
+---
+layout: null
+permalink: /data/content-index.json
+sitemap: false
+---
+{%- assign c = site.data.company -%}
+{%- assign root = c.brand.url -%}
+{%- assign first_item = true -%}
+{
+  "schema_version": {{ c.schema_version | jsonify }},
+  "facts_updated": {{ c.facts_updated | jsonify }},
+  "note": "Index of existing HTML pages and articles on bstinspection.com. Titles and descriptions come from page metadata; updated dates come from docs/_data/content_dates.yml.",
+  "items": [
+    {%- for language in c.languages -%}
+      {%- assign lang_pages = site.pages | where: "lang", language.code | sort: "url" -%}
+      {%- for p in lang_pages -%}
+        {%- if p.layout == "home" or p.layout == "page" -%}
+          {%- if p.title and p.description -%}
+            {%- unless p.url contains "404" -%}
+              {%- assign p_updated = site.data.content_dates.by_url[p.url] -%}
+              {%- unless first_item -%},{%- endunless -%}
+              {%- assign first_item = false -%}
+              {
+                "lang": {{ language.code | jsonify }},
+                "url": {{ root | append: p.url | jsonify }},
+                "title": {{ p.title | jsonify }},
+                "description": {{ p.description | jsonify }},
+                "type": "page",
+                "updated": {% if p_updated %}{{ p_updated | jsonify }}{% else %}null{% endif %}
+              }
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign lang_posts = site.posts | where: "lang", language.code | sort: "url" -%}
+      {%- for p in lang_posts -%}
+        {%- assign p_updated = site.data.content_dates.by_url[p.url] -%}
+        {%- unless first_item -%},{%- endunless -%}
+        {%- assign first_item = false -%}
+        {
+          "lang": {{ language.code | jsonify }},
+          "url": {{ root | append: p.url | jsonify }},
+          "title": {{ p.title | jsonify }},
+          "description": {{ p.description | jsonify }},
+          "type": "article",
+          "updated": {% if p_updated %}{{ p_updated | jsonify }}{% else %}{{ p.date | date: "%Y-%m-%d" | jsonify }}{% endif %}
+        }
+      {%- endfor -%}
+    {%- endfor -%}
+  ]
+}
